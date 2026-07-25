@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 A Special Proposal 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow-x:hidden;
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:#fff;
+}
+
+.container{
+
+width:95%;
+max-width:450px;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+border-radius:25px;
+padding:30px;
+text-align:center;
+box-shadow:0 0 25px rgba(0,0,0,.25);
+
+}
+
+h1{
+font-size:28px;
+margin-bottom:15px;
+}
+
+p{
+margin:15px 0;
+line-height:1.7;
+}
+
+button{
+
+padding:13px 25px;
+margin:10px;
+border:none;
+border-radius:50px;
+font-size:17px;
+cursor:pointer;
+transition:.3s;
+
+}
+
+.yes{
+background:#ff006e;
+color:white;
+}
+
+.yes:hover{
+transform:scale(1.08);
+}
+
+.no{
+background:#999;
+color:white;
+cursor:not-allowed;
+}
+
+input,select,textarea{
+
+width:100%;
+padding:12px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+font-size:16px;
+
+}
+
+textarea{
+resize:none;
+height:90px;
+}
+
+.hidden{
+display:none;
+}
+
+.next{
+
+margin-top:20px;
+background:#ff006e;
+color:white;
+}
+
+.finish{
+
+font-size:22px;
+line-height:1.8;
+}
+
+.condition{
+text-align:left;
+margin-top:15px;
+font-size:17px;
+}
+
+.condition li{
+margin:10px 0;
+}
+
+.heart{
+
+position:fixed;
+color:red;
+font-size:20px;
+animation:float 5s linear infinite;
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh) scale(.5);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-100px) scale(1.5);
+opacity:0;
+}
+
+}
+
+.rose{
+
+position:fixed;
+font-size:25px;
+animation:fall linear infinite;
+pointer-events:none;
+
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-50px) rotate(0deg);
+}
+
+100%{
+transform:translateY(105vh) rotate(360deg);
+}
+
+}
+
+.fade{
+animation:fade .6s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.95);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container fade" id="box">
+
+<div id="step1">
+
+<h1>🌹 Will You Go On A Date With Me? 🌹</h1>
+
+<p>
+
+Every moment with you feels special.
+I want to create beautiful memories together.
+
+Would you like to accept my proposal? ❤️
+
+</p>
+
+<button class="yes" onclick="showStep(2)">
+Yes, Accept ❤️
+</button>
+
+<button class="no">
+Reject
+</button>
+
+</div>
+
+<div id="step2" class="hidden">
+
+<h2>Select Date 📅</h2>
+
+<input type="date" id="date">
+
+<button class="next" onclick="showStep(3)">
+Next →
+</button>
+
+</div>
+
+<div id="step3" class="hidden">
+
+<h2>Select Time ⏰</h2>
+
+<input type="time" id="time">
+
+<button class="next" onclick="showStep(4)">
+Next →
+</button>
+
+</div>
+
+<div id="step4" class="hidden">
+
+<h2>Choose Place 📍</h2>
+
+<select id="place" onchange="checkOther()">
+
+<option>Movie Date in Cineplex (Odyssey)</option>
+
+<option>Lalbagh Kella</option>
+
+<option>Other</option>
+
+</select>
+
+<textarea
+id="other"
+class="hidden"
+placeholder="Write your preferred place..."></textarea>
+
+<button class="next" onclick="showStep(5)">
+Next →
+</button>
+
+</div>
+
+<div id="step5" class="hidden">
+
+<h2>Conditions 💌</h2>
+
+<ul class="condition">
+
+<li>🌹 শাড়ি পড়তে হবে।</li>
+
+<li>💄 ঠোঁটে গাঢ় লিপস্টিক দিতে হবে।</li>
+
+</ul>
+
+<button class="next" onclick="showStep(6)">
+I Agree ❤️
+</button>
+
+</div>
+
+<div id="step6" class="hidden finish">
+
+<h1>🎉 Yay!! 🎉</h1>
+
+<p>
+
+Thank you for saying YES! ❤️
+
+I can't wait to see you.
+
+See you on our Date! 🌹💖
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showStep(step){
+
+for(let i=1;i<=6;i++){
+
+document.getElementById("step"+i).classList.add("hidden");
+
+}
+
+document.getElementById("step"+step).classList.remove("hidden");
+
+}
+
+function checkOther(){
+
+let value=document.getElementById("place").value;
+
+if(value=="Other"){
+
+document.getElementById("other").classList.remove("hidden");
+
+}else{
+
+document.getElementById("other").classList.add("hidden");
+
+}
+
+}
+
+// Floating Hearts
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(15+Math.random()*25)+"px";
+
+heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+},250);
+
+// Falling Roses
+
+setInterval(()=>{
+
+let rose=document.createElement("div");
+
+rose.className="rose";
+
+rose.innerHTML="🌹";
+
+rose.style.left=Math.random()*100+"vw";
+
+rose.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(rose);
+
+setTimeout(()=>{
+
+rose.remove();
+
+},9000);
+
+},500);
+
+</script>
+
+</body>
+</html>
